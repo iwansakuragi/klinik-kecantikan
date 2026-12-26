@@ -1,0 +1,84 @@
+html[data-bs-theme="dark"] { --ink:#f8e9ef; --main:#f08db4; --soft:#3d2231; --bg:#160d12; }
+[data-bs-theme="dark"] :is(.finder, .tile) { background:#2a1822; }
+[data-bs-theme="dark"] .step { background:var(--soft); }
+[data-bs-theme="dark"] [class*="tw-bg-white"] { background-color:rgba(42,24,34,.88) !important; }
+[data-bs-theme="dark"] [class~="tw-text-[#2b1622]"] { color:var(--ink) !important; }
+[data-bs-theme="dark"] [class~="tw-text-[#7b2250]"] { color:var(--main) !important; }
+[data-bs-theme="dark"] [class~="tw-bg-[#f6e1e7]"] { background-color:var(--soft) !important; }
+[data-bs-theme="dark"] .tw-bg-clip-text { background-image:linear-gradient(90deg,#f08db4,#ffc2b0); }
+[data-bs-theme="dark"] :is(.btn-main, .chip[aria-pressed="true"]) { color:#2b0d1c; }
+[data-bs-theme="dark"] .btn-main:hover { background:#ffc2dc; }
+
+.story { display:grid; grid-template-columns:1fr 1fr; gap:3rem; }
+.story-visual { order:2; position:sticky; top:100px; height:calc(100vh - 120px); display:grid; place-items:center; }
+.story-frame { position:relative; width:min(100%,440px); aspect-ratio:4/5; overflow:hidden; background:linear-gradient(135deg,#f6e1e7,#e58c8a); transition:border-radius 1s; }
+.shape-0 { border-radius:32px; }
+.shape-1 { border-radius:220px 220px 32px 32px; }
+.shape-2 { border-radius:50% 0 50% 50%; }
+.shape-3 { border-radius:120px 32px; }
+.story-frame img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:scale(1.15); filter:blur(14px); transition:opacity .9s, transform 1.2s, filter .9s; }
+.story-frame img.on { opacity:1; transform:scale(1); filter:none; }
+.story-step { min-height:90vh; display:flex; flex-direction:column; justify-content:center; }
+@media (max-width:767px) {
+  .story { display:block; }
+  .story-visual { top:80px; height:42vh; z-index:1; background:var(--bg); }
+  .story-frame { width:auto; height:100%; }
+  .story-step { min-height:80vh; justify-content:flex-end; padding-bottom:8vh; }
+}
+@media (prefers-reduced-motion:reduce) { .story-frame, .story-frame img { transition:none; } }
+
+.stage { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:1rem; align-items:center; max-width:1400px; margin:auto; padding:0 1rem; min-height:90vh; }
+.stage-slot { width:100%; aspect-ratio:4/5; }
+.stage.flip { grid-template-columns:320px minmax(0,1fr); }
+.stage.flip .stage-slot { order:-1; }
+.traveler { position:absolute; top:0; left:0; z-index:4; overflow:hidden; pointer-events:none; box-shadow:0 24px 50px rgba(123,34,80,.25); }
+.traveler img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; filter:blur(10px); transition:opacity .5s, filter .5s; }
+.traveler img.on { opacity:1; filter:none; }
+@media (max-width:991px) {
+  .stage, .stage.flip { grid-template-columns:minmax(0,1fr); padding-top:5rem; }
+  .stage-slot, .stage.flip .stage-slot { order:-1; width:65%; margin:auto; }
+}
+
+.traveler { box-shadow:none; overflow:visible; }
+.traveler img { object-fit:contain; }
+.traveler img, .traveler img.on { filter:drop-shadow(0 16px 20px rgba(123,34,80,.25)); }
+
+@media (min-width:992px) {
+  .stage, .stage.flip { display:block; position:relative; max-width:1152px; min-height:0; margin:auto; padding:0 1rem; }
+  .stage .container { max-width:100%; margin-inline:0; padding-inline:0; }
+  .stage-slot { position:absolute; }
+
+  /* Hero */
+  .stage-slot[data-slot="0"] { right:0; top:7rem; width:380px; }
+  .stage:has([data-slot="0"]) .stage-content { max-width:calc(100% - 400px); }
+  .stage:has([data-slot="0"]) header > section { margin-inline:0; }
+
+  /* Layanan */
+  .stage-slot[data-slot="1"] { right:1rem; top:1rem; width:200px; }
+  #layanan h2 + div { max-width:calc(100% - 250px); }
+
+  /* Alur */
+  .stage-slot[data-slot="2"] { right:0; top:3rem; width:240px; }
+  #alur .swiper { max-width:calc(100% - 260px); margin-left:0; }
+
+  /* Booking */
+  .stage-slot[data-slot="3"] { left:0; top:4rem; width:400px; }
+  #janji .booking { margin-right:0 !important; margin-left:auto !important; }
+
+  /* CTA */
+  .stage-slot[data-slot="4"] { right:3rem; top:2rem; width:250px; }
+  .stage:has([data-slot="4"]) section > div { padding-right:300px; min-height:340px; }
+}
+
+@media (min-width:992px) {
+  .stage:has([data-slot="4"]) section > div {
+    min-height:400px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start;
+    text-align:left;
+    padding:3rem 360px 3rem 4rem;
+  }
+  .stage-slot[data-slot="4"] { top:3.75rem; right:5rem; width:300px; }
+}
