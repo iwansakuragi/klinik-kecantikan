@@ -34,6 +34,7 @@ export default function CtaFooter() {
         </div>
         <hr />
         <small>Website contoh. Data layanan bukan data klinik sebenarnya.</small>
+        <small className="d-block">Dibuat oleh <a href="https://mizzapp.com">MizzApp</a></small>
       </footer>
     </>
   );
